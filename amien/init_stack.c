@@ -1,0 +1,62 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   init_stack.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mboulagh <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/19 16:13:59 by mboulagh          #+#    #+#             */
+/*   Updated: 2025/01/19 16:28:27 by mboulagh         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+init_stacks_A(t_stack **head_a,char **argv,int ac)
+{
+
+	int i;
+	while(i < ac)
+	{
+		t_stack *new;
+		new=add_stack_n();
+		dbl_lst_add_back(head_a,new);
+		i++;
+	}
+
+}
+
+
+t_stack *add_stack_n(void)
+{
+	t_stack *new=malloc(sizeof(t_stack));	
+	if (!new)
+		exit(1);
+	new->next=NULL;
+	new->prev=NULL;
+	// new->sort_pos=-1;
+	new->stack_pos=-1;
+	return	(new);
+}
+
+void dbl_lst_add_back(t_stack **head,t_stack *new)
+{
+	if (head ==NULL || new==NULL)
+		return;
+	if (*head=NULL)
+	{
+		*head=new;
+		(*head)->next=NULL;
+		(*head)->prev=NULL;
+	}
+	else
+	{
+		t_stack *last=(*head)->prev;
+			
+		(*head)->prev=new;
+		last->next=new;
+		new->next=*head;
+		new->prev=last;
+		
+	}
+}
